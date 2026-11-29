@@ -16,7 +16,7 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと：
-- 結果：
-- 気づき・疑問：
+- 取り組んだレベル：基礎
+- やったこと：`app/mcp_server.py` に `server.tool()(tools.get_lecture_summary)` を1行追加して公開した。
+- 結果：`--list-tools` のツール数が8個に増え、`glossary_get_lecture_summary` が表示された。「第2回では何を学びますか？」の質問で `[tool call] glossary_get_lecture_summary({'lecture': 2})` が呼ばれ、`uv run pytest -q` も 21 passed で通過した。
+- 気づき・疑問：エージェント側の `app/mcp_servers.json` や `app/mcp_agent.py` を一切変更しなくても、サーバー側でツールを公開するだけでエージェント起動時に動的にツール一覧が取得され、自動的に利用できるようになることが確認できた。
